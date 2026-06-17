@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0f1117" />
+  <title>Chess — Two Players</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <h1>♟ Chess</h1>
+      <div class="header-controls">
+        <button class="btn btn-secondary" onclick="game.resign()">Resign</button>
+        <button class="btn btn-primary" onclick="game.newGame()">New Game</button>
+      </div>
+    </header>
+
+    <div class="game-layout">
+      <!-- Player 2 — Black (top) -->
+      <div class="player-panel" id="panel-black">
+        <div class="player-identity">
+          <div class="player-avatar black-avatar">♛</div>
+          <div class="player-meta">
+            <span class="player-label">Player 2</span>
+            <span class="player-color-tag black-tag">Black</span>
+          </div>
+          <div class="turn-indicator" id="turn-black">
+            <span class="pulse-dot"></span>YOUR TURN
+          </div>
+        </div>
+        <div class="captured-row" id="captured-white-by-black"></div>
+        <div class="timer-box" id="timer-box-black">
+          <span class="timer-display" id="timer-black">2:00</span>
+        </div>
+      </div>
+
+      <!-- Board wrapper -->
+      <div class="board-wrapper">
+        <div class="rank-labels left">
+          <span>8</span><span>7</span><span>6</span><span>5</span>
+          <span>4</span><span>3</span><span>2</span><span>1</span>
+        </div>
+        <div id="board" class="board"></div>
+        <div class="file-labels bottom">
+          <span>a</span><span>b</span><span>c</span><span>d</span>
+          <span>e</span><span>f</span><span>g</span><span>h</span>
+        </div>
+      </div>
+
+      <!-- Player 1 — White (bottom) -->
+      <div class="player-panel" id="panel-white">
+        <div class="player-identity">
+          <div class="player-avatar white-avatar">♕</div>
+          <div class="player-meta">
+            <span class="player-label">Player 1</span>
+            <span class="player-color-tag white-tag">White</span>
+          </div>
+          <div class="turn-indicator" id="turn-white">
+            <span class="pulse-dot"></span>YOUR TURN
+          </div>
+        </div>
+        <div class="captured-row" id="captured-black-by-white"></div>
+        <div class="timer-box" id="timer-box-white">
+          <span class="timer-display" id="timer-white">2:00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status bar -->
+    <div id="status-bar" class="status-bar">White to move</div>
+  </div>
+
+  <!-- Game-over modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-icon" id="modal-icon">♔</div>
+      <h2 id="modal-title">Game Over</h2>
+      <p id="modal-msg"></p>
+      <button class="btn btn-primary" onclick="game.newGame()">Play Again</button>
+    </div>
+  </div>
+
+  <!-- Promotion picker -->
+  <div id="promo-modal" class="modal hidden">
+    <div class="modal-card">
+      <h2>Promote Pawn</h2>
+      <div class="promo-choices" id="promo-choices"></div>
+    </div>
+  </div>
+
+  <script src="chess.js"></script>
+</body>
+</html>
